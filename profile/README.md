@@ -1,36 +1,121 @@
 # Rusted-Warfare Mod Toolkit
 
-**为AI准备的强大且易用的铁锈战争模组编辑器。** 你可以和 AI Agent 一起写单位、画像素部件、检查动画，再让模拟器复现游戏里的行为。所有编辑和预览都在本地进行。
+**为AI准备的强大且易用的铁锈战争模组编辑器。** 你可以和 AI Agent 一起写单位、画像素部件、检查动画，再让模拟器复现游戏里的行为。所有编辑和预览都在本地进行。AI agent能使用此工具包所有功能，所有的功能agent都能自动帮你编写、测试、维护、修改、调整、画图、生图、修图、改图。
+
+**新手从这里开始**　先把下面的安装提示词和你下载的压缩包交给 Agent。即使没写过 INI，也可以先让它打开示例，带你看懂一个单位，再试着改一项属性。
 
 An open-source **Rusted Warfare mod editor** for creators and AI agents. Edit INI files, draw pixel art, preview animations and effects, and trace game logic with the CLI or MCP.
 
 **[下载最新版本](https://github.com/RWMod-Toolkit/rwmod-toolkit/releases/latest)** · [安装与使用](https://github.com/RWMod-Toolkit/rwmod-toolkit#readme) · [50 个教学示例](https://github.com/RWMod-Toolkit/rwmod-toolkit/blob/main/examples/catalog.json) · [56 套进阶配方](https://github.com/RWMod-Toolkit/rwmod-pattern-library/blob/main/catalog.json)
 
+## 让AI agent安装此工具包
+
+第一次做模组？在[下载页](https://github.com/RWMod-Toolkit/rwmod-toolkit/releases/latest)选一个压缩包。Windows x64 用户想把下面的画板、模拟器和代码查询都用上，选 **Ultimate**。只想让 AI 帮你写配置、查属性，选 **Agent**。
+
+把压缩包的路径发给能访问本地文件的 AI，复制下面这段话就可以开始。
+
+```text
+帮我解压这个工具包，按包内 README.md 安装到当前的 harness（我现在用的 AI 工作环境）。
+先检查运行环境和已有配置，用独立目录安装，保留我现有的技能和 MCP 设置。
+按当前环境支持的方式接入工具包，检查可用扩展，用随包示例做一次只读诊断。
+安装完毕后，用新手能听懂的话告诉我这个工具包具体能做什么、哪些功能已经可以用。
+带我做第一个练习：找出示例单位的生命值来自哪里，先不要修改我的正式模组。
+```
+
+如果你还没有模组，就从示例开始。看完 AI 找到的字段后，试着说「把这个单位的生命值增加 100，保留同模板其他单位的数值，给我看改动前后的对比」。想自己运行命令，可看下方的[安装包与命令行](#安装包与命令行)。
+
 ## 在工作台里看单位动起来
 
-[RWMod Visual](https://github.com/RWMod-Toolkit/rwmod-visual) 直接读取单位的 INI 和贴图。拖动时间轴可以停在某次落脚、机翼收拢或电光散开的瞬间，检查分件位置和关键帧。
+[RWMod Visual](https://github.com/RWMod-Toolkit/rwmod-visual) 直接读取单位的 INI 和贴图，并用真实引擎行为精准模拟还原代码和效果真实运行在游戏中的样子。左侧切换工具，中央看装配效果，底部拖动时间轴。点击动图可放大查看。
 
-| 工程机甲 · 行走预览 | 实验型蜘蛛 · 多腿动画 |
+| **Agent 自己画 · 逐层生成机体** | **行走 · 工程机甲** |
 | :---: | :---: |
-| ![工程机甲四足交替行走，底部显示移动时间轴和位移读数](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/engineer-walk.gif) | ![实验型蜘蛛播放 dance 动画，多个腿部轨道的关键帧随时间轴依次到达](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/spider-dance.gif) |
-| 没有单独的行走动画时，也能根据腿部参数预览迈步和落脚。 | 选择 `dance`，对照多条腿的关键帧，检查抬腿与回位的先后顺序。 |
-| **两栖喷气机 · 下潜变形** | **闪电 · 特效播放** |
-| ![两栖喷气机播放 dive 动画，两侧部件沿各自轨道收拢](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/jet-dive.gif) | ![效果编辑器循环播放 lightningShock，蓝色电弧逐帧扩散消失](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/lightning.gif) |
-| 在 `dive` 时间轴上检查左右两个部件的位置与对称性。 | 在效果编辑器里单独播放 `lightningShock`，观察电弧出现、扩散与消失。 |
+| ![Agent 在像素画板中逐层绘制虫族坦克并播放三帧动画](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/agent-draw.gif) | ![左侧单位预览工具，工程机甲四足交替移动，下方显示时间轴和位移](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/engineer-walk.gif) |
+| Agent 调用 `pixel-board`，从透明画布开始画足肢、履带和鞘翅，最后播放 3 帧动作。 | 没有单独的行走动画也能查看迈步过程。对照脚部挂点和位移读数，检查落脚是否协调。 |
+| **变形 · 两栖喷气机** | **特效 · 电弧逐帧扩散** |
+| ![单位预览中播放 dive，显示左右部件的两条关键帧轨道](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/jet-dive.gif) | ![效果编辑工具循环播放 lightningShock，显示预览和播放控件](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/lightning.gif) |
+| 选中 `dive`，看左右部件何时收拢，再定位到对应关键帧。 | 选中 `lightningShock` 单独循环，慢放查看电弧的出现、扩散和消失。 |
 
-以上 GIF 录自 **RWMod Visual v0.4.0** 工作台，使用《铁锈战争》原版素材。闪电片段放慢播放，便于观察短暂的变化。预览展示配置的视觉表现，触发时机和实际行为可用[模拟器](https://github.com/RWMod-Toolkit/rwmod-simulator)验证。游戏素材归原权利人所有，本项目为非官方工具。
+上面是视觉工作台的界面录制。单位预览依据引擎规则采样，实际的触发时机、寻路和游戏状态需要在模拟器里验证。
 
-### 从参考色到分件装配
+### 把 AI 生图还原到像素网格
 
-在像素画板中打开机身贴图，再从机身和涡轮两张图提取参考色。下图将 20 种颜色聚成 12 色，右侧会列出色板外像素的位置和数量。作者可以保留原色，也可以让 Agent 按坐标逐个检查。
+左侧是生图模型给出的 **1254 × 1254** 透明原稿。右侧是 Agent 在贴图工作台调用 pixel-art-fixer，按这张图的细节密度试出的 **160 × 160** 候选。可以同时检查轮廓、阴影、透明边缘和队伍色，再决定是否替换原稿。
 
-![像素画板实拍，左侧为实验型飞行器机身，右侧显示合成整图、12 色参考色板和色板外像素](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/pixel-board.png)
+![工作台对比 AI 生成的四足机体和重建像素网格后的候选图](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/pixel-repair.png)
 
-- **绘制分件**　机身、旋转部件和腿脚可放在独立图层或画板上，移动锚点时同步查看装配。简单单位只画本体即可。
-- **调整动作**　用洋葱皮对照前后帧，比较局部差异，或并排试画几套方案。修改可以撤回，定稿后可导出透明 PNG 或帧图集。
-- **检查贴图**　查看透明度、队伍色、贴花和挂点。需要时清理透明像素的隐藏颜色，或用 pixel-art-fixer 修复像素网格。
+这次重建去除了半透明过渡，腿部接缝和高光也有变化。160 × 160 只用于这个例子。你可以让 Agent 自动检测网格，保留原尺寸，或试几种尺寸再比较。生图调用当前环境已接入的生图工具，像素修复需配置 [pixel-art-fixer](https://github.com/Retro-Diffusion/pixel-art-fixer)。
 
-## 从哪里开始
+### 一句话让 Agent 画图、装配、复核
+
+> 先看我的参考图，提取一套色板。把机身和活动部件分层画，每完成一层就打开整图预览。检查有没有突兀的色块，再比较两种配色。保留草稿，导出分件 PNG 和装配预览给我看。
+
+<details>
+<summary>查看像素画板实拍 · 从两张参考图提取 12 色色板</summary>
+
+![像素画板里用机身和涡轮提取参考色，右侧列出色板外像素](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/pixel-board.png)
+
+工作台把 20 种原色聚成 12 色，右侧列出色板外像素的位置和数量。可以保留有意画出的高光，或让 Agent 检查局部差异。多画板联动能同时核对分件和合成整图，洋葱皮用于对比相邻帧。
+
+</details>
+
+## 看 Agent 操作模拟器
+
+[RWMod Simulator](https://github.com/RWMod-Toolkit/rwmod-simulator) 让 Agent 在游戏里操作单位、检查数值、追踪行动结果。三段 GIF 都录自 1.15 模拟器的图形沙盒。画面下方的操作字幕根据本次调用和断言记录添加，播放节奏为方便观察做了调整。
+
+### 01　指挥中心生产模块化蜘蛛
+
+![选中指挥中心，提交真实生产队列，完成后选择模块化蜘蛛](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/sim-factory.gif)
+
+原版指挥中心默认没有这个生产选项。Agent 只在演示沙盒里临时加了入口，提交原版生产队列，核对扣除 **90,000** 资金，再调用快速完成。引擎产出 1 个模块化蜘蛛，Agent 选中它并观察它前往集结点。
+
+### 02　每隔 0.1 秒放置一种单位
+
+![Agent 在沙盒分两排放置十种原版单位，逐一显示名称并核对数量](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/sim-ten.gif)
+
+按 100 毫秒间隔调度，从第一个到第十个单位相隔约 **0.901 秒**。脚本断言确认有 10 个不同的对象 ID、10 种单位，全部存活。GIF 放慢播放，方便逐个查看。
+
+### 03　从放置到死亡，跟随一个单位
+
+![Agent 放置等离子坦克，移动镜头放大，增加护盾，扣减生命值，移动并触发死亡](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/sim-change.gif)
+
+放置并选中等离子坦克 → 镜头移到目标并放大至 **4.42 倍** → 护盾设为 **420** → 生命值从 **220** 降到 **85** → 下达移动指令并跟随 → 触发死亡，核对残骸。
+
+录制脚本直接调用模拟器接口，镜头缩放与逐帧取景使用本次演示的本地辅助代码。左上角的 `AIs frozen` 表示暂停了游戏内电脑对手。
+
+**全部都是agent自行操作**
+
+## CodeGraph-RWMod · 沿配置关系找到改动点
+
+假设你想改掉一团烟雾。搜索 `smoke` 能找到特效定义，但你还想知道谁引用它、哪些分区会继承这次变化。[CodeGraph-RWMod](https://github.com/RWMod-Toolkit/codegraph-rwmod) 把单位、分区、模板和引用建成本地关系图。Agent 可以沿关系查回文件名和原始配置键，再打开相关片段。
+
+![从 INI 和模板建立关系图，由 smoke 反查 shell、main、clone 与 north](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/codegraph.svg)
+
+在[这个公开样例](https://github.com/RWMod-Toolkit/codegraph-rwmod/blob/v0.8.0/fixtures/golden/project/mod/unit.ini)里，`shell` 引用 `smoke`，`main` 引用 `shell`。再往回查，可以看到 `clone` 和 `north` 两个分区复用 `main`。查清这些关系，才好决定是修改共享定义，还是只给一个使用方做局部覆盖。最终生效值可用 `project effective` 核对。
+
+### 同一组查询，两种查法
+
+用 [v0.8.0 的样例工程与标准答案](https://github.com/RWMod-Toolkit/codegraph-rwmod/tree/v0.8.0/fixtures/golden) 做了 6 个查询，涉及 15 份配置、3 份素材和 19 条关系。每格依次列出**耗时中位数 / 返回证据的 Token 数 / 正确关系数或准确率**。
+
+| 任务 | 不用 CodeGraph · 按需读文件并匹配 | 使用 CodeGraph · 查询已建索引 |
+| --- | ---: | ---: |
+| 单位反向引用 · 2 问 | 1.18 ms / 141 / 6⁄6 | 0.15 ms / 114 / 6⁄6 |
+| 模板与目录继承 · 3 问 | 1.10 ms / 163 / 9⁄9 | 0.32 ms / 178 / 9⁄9 |
+| 特效来源链 · 1 问 | 0.50 ms / 86 / 4⁄4 | 0.13 ms / 65 / 4⁄4 |
+| **整轮 · 6 问** | **2.91 ms / 390 / 100%** | **0.62 ms / 357 / 100%** |
+
+这个样本里，两种方法都完整命中 19 条关系，没有误报。建图后重复反查更快，继承查询返回的证据则多了 15 个 Token。首次建图约需 **2.38 秒**。把这个小工程的文本全部预载到内存后，同组正则查询只需 **0.18 ms**。只查一次小文件时，直接读往往更合适。
+
+<details>
+<summary>测量口径与适用范围</summary>
+
+在同一台机器、同一常驻 Node.js 进程中，用针对样例编写的正则查询对照 CodeGraph SDK。预热 8 轮，测 51 轮，交替执行顺序。分别统计各组和整轮耗时中位数，不含进程启动、首次建图和模型生成时间。每种方法返回的关系集合都与 `expected.json` 逐项核对。
+
+Token 用 `o200k_base` 统计匹配原文或关系行，不包含提示词、推理和完整对话。准确率只反映这组已知答案的关系查询，不代表模型回答准确率，也不能直接外推到大型模组。
+
+</details>
+
+## 安装包与命令行
 
 [下载页](https://github.com/RWMod-Toolkit/rwmod-toolkit/releases/latest)提供四种安装包。想直接体验上面的工作台，Windows x64 用户可以选择 **Ultimate**。只用编辑器和知识库时，选择 **Agent**。
 
@@ -55,14 +140,6 @@ node .\rwmod.mjs project diagnose --project $project --json
 node .\rwmod.mjs project visual serve --project $project --json
 ```
 
-### 让 AI Agent 协助创作
-
-按[主仓说明](https://github.com/RWMod-Toolkit/rwmod-toolkit#readme)接入技能或 MCP 后，可以从这样的任务开始。
-
-> 找到巡逻单位的移动速度是在哪一层模板定义的。只调整这个单位，保留同模板其他单位的速度。给我看看修改后的行走预览，并检查有没有新的引用错误。
-
-工具包能追踪字段来源、预演批量变更、按条件同步关联字段并保留回滚记录。需要判断一个动作为何没有执行时，模拟器可以按 Tick 检查条件、队列和资源变化。
-
 ## 六个项目
 
 | 仓库 | 可以用它做什么 |
@@ -73,6 +150,8 @@ node .\rwmod.mjs project visual serve --project $project --json
 | [codegraph-rwmod](https://github.com/RWMod-Toolkit/codegraph-rwmod) | 索引跨文件引用，追踪 `copyFrom` 继承和属性覆盖。 |
 | [rwmod-knowledge-base](https://github.com/RWMod-Toolkit/rwmod-knowledge-base) | 离线查询属性分区、值类型、版本和示例。 |
 | [rwmod-pattern-library](https://github.com/RWMod-Toolkit/rwmod-pattern-library) | 从可运行场景学习资源结算、消息、数组、载运与行动链。 |
+
+本页使用《铁锈战争》原版素材演示工具功能。游戏素材归原权利人所有，本项目为非官方工具。
 
 ## 参与贡献 · Contributing
 
