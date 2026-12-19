@@ -10,7 +10,7 @@ An open-source **Rusted Warfare mod editor** for creators and AI agents. Edit IN
 
 ## 让AI agent安装此工具包
 
-第一次做模组？在[下载页](https://github.com/RWMod-Toolkit/rwmod-toolkit/releases/latest)选一个压缩包。Windows x64 用户想把下面的画板、模拟器和代码查询都用上，选 **Ultimate**。只想让 AI 帮你写配置、查属性，选 **Agent**。
+第一次做模组？在[下载页](https://github.com/RWMod-Toolkit/rwmod-toolkit/releases/latest)选一个压缩包。**推荐 Windows x64 用户下载 Ultimate 完整版**，内含全部编辑、知识、视觉、模拟器和工程图功能。只想让 AI 帮你写配置、查属性，选 **Agent**。
 
 把压缩包的路径发给能访问本地文件的 AI，复制下面这段话就可以开始。
 
@@ -98,6 +98,8 @@ An open-source **Rusted Warfare mod editor** for creators and AI agents. Edit IN
 比如要调整一个特效，你可能需要找出哪些单位引用它、定义来自哪份模板、改动还会影响哪些弹体。我们在一个真实模组的独立副本上，用三种方法回答同一批问题。
 
 样本共 **545 个文件，5.99 MiB**。查询覆盖 205 份 INI 和 13 份模板，合计约 693 KiB、22,333 行、2,639 个分区。160 个可加载单位中，47 个直接继承多个文件。最长显式继承链跨 6 份文件，单个单位最多涉及 23 份文件。181 处特效定义共用 138 个名称，查找时需要区分不同模板中的同名特效。
+
+![CodeGraph 与普通搜索对比。已建索引后热查询速度为预载全文的 38.2 倍，返回证据少用 3,430 Token，三种方法均答对 500 问](https://raw.githubusercontent.com/RWMod-Toolkit/.github/main/profile/media/codegraph-benchmark.svg)
 
 **三种方法都答对了 500 问，逐题核对的 2,045 条关系全部相符。** 索引建好后，CodeGraph 完成整组查询用时 **12.25 ms**，预载全文匹配用时 **467.72 ms**。CodeGraph 返回的证据比文本匹配少 **7.2%** 的 Token。
 

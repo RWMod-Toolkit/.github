@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="656" viewBox="0 0 1200 656" role="img" aria-labelledby="title desc">
+  <title id="title">复杂模组 500 问，CodeGraph 与普通文本搜索实测</title>
+  <desc id="desc">已建索引查询比预载全文搜索快 38.2 倍，返回证据减少 3430 Token。三种方法都答对 500 问。建图另需 3.22 秒。</desc>
+  <style>
+    text { font-family: "Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#eaf2f6; font-variant-numeric:tabular-nums }
+    .muted { fill:#acc2d2 } .accent { fill:#68ead2 } .label { font-size:22px } .fine { font-size:19px }
+    .stat { font-size:54px; font-weight:700 } .num { font-size:24px;font-weight:600;text-anchor:end }
+  </style>
+  <rect width="1200" height="656" rx="20" fill="#0b1823"/>
+  <g transform="translate(43 40)" fill="none" stroke="#68ead2" stroke-width="3">
+    <path d="M7 7 40 24 7 41M7 7V41"/><g fill="#0b1823"><circle cx="7" cy="7" r="6"/><circle cx="40" cy="24" r="6"/><circle cx="7" cy="41" r="6"/></g>
+  </g>
+  <text x="108" y="76" font-size="35" font-weight="700">复杂模组 500 问</text>
+  <text x="1156" y="74" text-anchor="end" class="label muted">CodeGraph-RWMod  /  普通文本搜索</text>
+  <g fill="#132a3a"><rect x="42" y="111" width="355" height="134" rx="12"/><rect x="418" y="111" width="355" height="134" rx="12"/><rect x="794" y="111" width="364" height="134" rx="12"/></g>
+  <g class="stat"><text x="65" y="178" class="accent">38.2×</text><text x="441" y="178" class="accent">−7.2%</text><text x="817" y="178">500 / 500</text></g>
+  <g class="label muted"><text x="65" y="219" class="muted">热查询速度 · 相对预载全文</text><text x="441" y="219" class="muted">返回证据节省 3,430 Token</text><text x="817" y="219" class="muted">三种方法均全部答对</text></g>
+  <g font-size="25" font-weight="600"><text x="43" y="300">整组耗时</text><text x="630" y="300">证据 Token</text></g>
+  <g class="fine"><text x="553" y="300" text-anchor="end" class="muted">毫秒 · 越短越好</text><text x="1156" y="300" text-anchor="end" class="muted">越少越好</text></g>
+  <g stroke="#264457" stroke-width="1"><path d="M596 275V515M42 536H1158"/></g>
+  <g class="label"><text x="43" y="355">预载全文</text><text x="43" y="439" class="accent">CodeGraph</text><text x="630" y="355">普通搜索</text><text x="630" y="439" class="accent">CodeGraph</text></g>
+  <g class="num"><text x="553" y="355">467.72</text><text x="553" y="439" class="accent">12.25</text><text x="1156" y="355">47,706</text><text x="1156" y="439" class="accent">44,276</text></g>
+  <g fill="#203b4b"><rect x="43" y="370" width="510" height="14" rx="6"/><rect x="43" y="454" width="510" height="14" rx="6"/><rect x="630" y="370" width="526" height="14" rx="6"/><rect x="630" y="454" width="526" height="14" rx="6"/></g>
+  <g fill="#84a8cb"><rect x="43" y="370" width="510" height="14" rx="6"/><rect x="630" y="370" width="526" height="14" rx="6"/></g>
+  <g fill="#68ead2"><rect x="43" y="454" width="13.36" height="14" rx="6"/><rect x="630" y="454" width="488.18" height="14" rx="6"/></g>
+  <g class="fine"><text x="43" y="508" class="muted">按需读文件耗时 3,808.63 ms</text><text x="630" y="508" class="muted">仅统计返回证据，不含模型推理</text>
+  <text x="43" y="578">545 个文件  ·  5.99 MiB  ·  2,045 条关系  ·  单位反查、模板继承、特效来源</text>
+  <text x="43" y="618" class="muted">同进程预热后交替测量 5 轮，取中位数。首次建图耗时 3.22 秒，未计入查询时间。</text></g>
+</svg>
